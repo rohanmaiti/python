@@ -13,7 +13,7 @@
 
 """ variable """
 # name = "Rohan"; # string
-# age = 21; # number 
+# age = 21; # number
 # price = 15.23;
 # print(name, age, price);
 # print("my name is :",name);
@@ -35,7 +35,7 @@
 # print(type(name));
 
 """ Datatype in python --> """
-# #* 1. Immutable 
+# #* 1. Immutable
 # #* Integer(int), String(str) (can be writen inside "str",'str','''str'''), Float(float), Boolean(True, Flase : note T and F are capital)(bool), None (None)
 # #* 2. Mutable - list, dict, set
 # x = True;
@@ -47,8 +47,8 @@
 # print(type(c));
 
 
-""" 
-multiline comment 
+"""
+multiline comment
 """
 
 """ Operator """
@@ -60,9 +60,9 @@ multiline comment
 # print(a*b);
 # print(a/b); #* will give float value
 # print(a%b);
-# print(a**b); #* this is a^2 
+# print(a**b); #* this is a^2
 
-""" logical operator (or, and, not) """ 
+""" logical operator (or, and, not) """
 # print(not False);
 # print(not (a>b));
 
@@ -87,7 +87,7 @@ multiline comment
 
 # a = "1.2";
 # b = 5;
-# sum = a + b; #* error cause can only concatinate string unlike js where string + anything = string 
+# sum = a + b; #* error cause can only concatinate string unlike js where string + anything = string
 # print(sum);
 
 # a = 1;
@@ -107,7 +107,7 @@ multiline comment
 # print(bool(-1))
 # print(bool(0))
 
-""" taking input """ 
+""" taking input """
 # name = input("enter your name : "); #* take space also and all input are by default string
 # print("your name is :",name);
 # print(type(name)); #* all input value is bydefault string
@@ -128,10 +128,10 @@ multiline comment
 # side = float(input("enter side of a square: "));
 # print("Area of square is ,",(side**2));
 
-# #* question 
-result = 10 / 3
-print(result) # 3.33333333
+# #* question
+# result = 10 / 3
+# print(result) # 3.33333333
 
 """ to decide precidence  """
-result = round(10/3 , 2)
-print(result)
+# result = round(10/3 , 2)
+# print(result)
