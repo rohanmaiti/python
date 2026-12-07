@@ -1,15 +1,16 @@
 "" "print some thing  """
 # print("Hello Rohan");
-# # print varients
-# print("My name is Rohan.");
-# print("My age is 21");
-# print("My name is Rohan.", "My age is 21.");
+
+""" print() by default enters into next line but if you don't want it then """
+# print("Hello World!", end=" ")
+# print("I will print on the same line.")
 
 """ printing number """
 # print(25)
 # print(25+35)
 # name="Rohan"
-# print(f"hii hello {name}")
+# print(f"Hi hello {name}")
+# print("Hi hello", name);
 
 """ variable """
 # name = "Rohan"; # string
@@ -24,10 +25,9 @@
 # fullname = None;  #* in this case not error
 
 # age2 = age; #* copying the value (deep copy for immutable types (int, float, str, bool))
-# print(age2);
 # age = 23;
-# print(age);
-# print(age2);
+# print("printing age :", age);
+# print("printing age2 :", age2);
 
 """ checking type """
 # print(type(age));
@@ -35,7 +35,7 @@
 # print(type(name));
 
 """ Datatype in python --> """
-# #* 1. Immutable
+# #* 1. Immutable -- (can't modify once memory is allocated)
 # #* Integer(int), String(str) (can be writen inside "str",'str','''str'''), Float(float), Boolean(True, Flase : note T and F are capital)(bool), None (None)
 # #* 2. Mutable - list, dict, set
 # x = True;
@@ -87,7 +87,7 @@ multiline comment
 
 # a = "1.2";
 # b = 5;
-# sum = a + b; #* error cause can only concatinate string unlike js where string + anything = string
+# sum = a + b; #* error -- can only concatinate string unlike js where string + anything = string
 # print(sum);
 
 # a = 1;
