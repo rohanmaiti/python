@@ -1,8 +1,7 @@
-# #* Dictionary in python | it is like object in javacript
-# #* features--> 1. unorders 2. mutable 3.don't allow duplicate keys 4.key can be a number
+""" Dictionary in python | it is like object in javacript """
+""" features--> 1. unorders 2. mutable 3.don't allow duplicate keys 4.key can be a number """
 
-
-# #* creating a dictionary 
+""" creating a dictionary """
 # dic = {
 #     "name" : "Rohan",
 #     "age" : 21,
@@ -10,26 +9,27 @@
 # }
 # print(type(dic))
 
-# #* printing the whole disctionary
+""" printing the whole disctionary """
 # print(dic)
 
-# #* Accessing a specific key
+""" accessing a specific key """
 # print(dic["name"])
 # print(dic[100])
 
-# #* Accessing using get method
+""" accessing using get method """
 # print(dic.get("name"))
 
-# #* Add items
+""" add items """
 # dic['another_key'] = 'new key'
 # print(dic);
-# #* Add items using update 
+#
+""" add items using update """
 # dic.update({'newKey': 'newValue', 'newKey2': 'newValue2'})
 # print(dic)
 
 
 
-# #* if there is two key it will overwrite 
+""" if there is two key it will overwrite """
 # thisdict = {
 #   "brand": "Ford",
 #   "model": "Mustang",
@@ -38,7 +38,7 @@
 # }
 # print(thisdict)
 
-# #* length of dictionary as as list and tuple 
+# #* length of dictionary as as list and tuple
 # print(len(thisdict))
 
 # #* The values in dictionary items can be of any data type:
