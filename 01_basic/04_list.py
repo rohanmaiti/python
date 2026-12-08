@@ -1,25 +1,26 @@
-# #* LIST  (mutable) -> means changeable, (heterogenous) -> means can store multiple dt at once
+""" LIST  (mutable) -> means changeable, (heterogenous) -> means can store multiple dt at once """
 
-# * creating and accessing Lists
+""" creating and accessing Lists """
 # arr = [1, 2, 3, 4]
 # print(arr[0])  # Access first element
 
 # * empty list
 # arr = []
 
-# * ADDING ELEMENT IN LIST
+""" adding element in list """
 # arr.append(10)
 # arr.append(20) # Add at end
 # print(arr)
 
+""" arr.insert(index, element) """
 # arr.insert(1, 10)    # Insert 10 at index 1
 # arr.extend([6, 7])   # Add multiple elements ( can be a tuple as well )
 # print(arr)
 
-# * LENGTH OF LIST
+""" length of list """
 # print(len(arr))
 
-# * REMOVING ELEMENT FROM LIST
+""" removing element from list """
 # arr.remove(10)  #* Remove first occurrence of 10
 # print(arr)
 
@@ -38,18 +39,18 @@
 #                   #* string are immutable in python
 # print(marks);
 
-# #* SLICING 
+""" slicing """
 # print(marks[1:4]);
 # print(marks[-3:-1]);
 
-# #* Function : print, len
+""" Function : print, len """
 # #* Methods : for specific ex- list methods
 # list = [2,1,3];
 # list.append(4);
 # print(list.append(5)); # change in original string and return None
 # print(list);
 
-# #* SORTING 
+""" sorting """
 # list.sort(); # sorting in assending order # change in original string and return None
 # print(list);
 # list.sort(reverse=True); #* sort in reverse order
@@ -61,38 +62,35 @@
 # list.sort();
 # print(list);
 
-# #* for sorting, the list has to be homogenous
+""" for sorting, the list has to be homogenous """
 # list=[1,2,4.5,3,6]; # work as all are number
 # list.sort();
 # print(list);
 
-# but
+""" but """
 # list = ["rohan",12,4,"Kalu"];
 # list.sort(); # error
 
 
-# #* REVERSE
+""" reverse """
 # arr = [1, 2, 3, 4]
 # arr.reverse()
 # print(arr)
 
 
-# #* insert at index
-# list = [1,2,3,4,5];
-# list.insert(1, 500); #* can insert one ele at a time
-# print(list);
+""" insert at index """
+list = [1,2,3,4,5];
+list.insert(1, 500); #* can insert one ele at a time
+print(list);
 
-# #* remove element from list
-# list = [2,1,3,1];
-# list.remove(1); #* remove(ele) --> removes first occurance of the element
 
-# #* pop(idx)
+""" pop(idx) """
 # list = [0,1,2,3,4,5,6,7,8,9];
 # list.pop(2);
 # print(list);
 
 
-# #* SEARCHING 
+""" searching """
 # arr = [1, 2, 3, 2]
 # print(arr.index(2))  # First index of 2
 # print(3 in arr)      # Check if 3 is in list
