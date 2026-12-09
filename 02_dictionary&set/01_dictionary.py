@@ -38,7 +38,7 @@
 # }
 # print(thisdict)
 
-# #* length of dictionary as as list and tuple
+""" length of dictionary as as list and tuple """
 # print(len(thisdict))
 
 # #* The values in dictionary items can be of any data type:
