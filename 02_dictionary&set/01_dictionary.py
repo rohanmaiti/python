@@ -41,7 +41,7 @@
 """ length of dictionary as as list and tuple """
 # print(len(thisdict))
 
-# #* The values in dictionary items can be of any data type:
+""" The values in dictionary items can be of any data type: """
 # thisdict = {
 #   "brand": "Ford",
 #   "electric": False,
@@ -52,7 +52,7 @@
 # print(thisdict['colors'][1])
 
 
-# #* changing value in dic
+""" changing value in dic """
 # thisdict["brand"] = 'Nike'
 # print(thisdict)
 
