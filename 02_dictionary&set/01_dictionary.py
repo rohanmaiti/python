@@ -56,14 +56,14 @@
 # thisdict["brand"] = 'Nike'
 # print(thisdict)
 
-# #* The keys() method will return a list of all the keys in the dictionary.
+""" The keys() method will return a list of all the keys in the dictionary. """
 # print(thisdict.keys())
 # x = thisdict.keys()
 
-# #* The values() method will return a list of all the values in the dictionary.
+""" The values() method will return a list of all the values in the dictionary. """
 # print(thisdict.values())
 
-# #* The items() method will return each item in a dictionary, as tuples in a list.
+""" The items() method will return each item in a dictionary, as tuples in a list. """
 # print(thisdict.items())
 
 # #* Check if Key Exists --> use the in keyword:
