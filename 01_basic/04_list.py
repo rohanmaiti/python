@@ -24,18 +24,22 @@
 # arr.remove(10)  #* Remove first occurrence of 10
 # print(arr)
 
-# item = arr.pop()  #* Remove last element also return return it
+""" Remove last element also return return it """
+# item = arr.pop()
 # print(item)
 # print(arr)
 
-# item = arr.pop(2)  #* Remove item at index 2  also return the poped element
+""" Remove item at index 2  also return the poped element """
+# item = arr.pop(2)
 # print(item)
 # print(arr)
 
-# del arr[0]  # Delete element at index 0 but do not return poped item
+""" Delete element at index 0 but do not return poped item """
+# del arr[0]  
 # arr.clear()  # Remove all elements
 
-# marks[0] = "100"; #* can assign value using index unlike string
+""" can assign value using index unlike string """
+# marks[0] = "100"; 
 #                   #* string are immutable in python
 # print(marks);
 
