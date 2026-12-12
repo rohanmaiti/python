@@ -36,7 +36,7 @@
 
 """ Datatype in python --> """
 # #* 1. Immutable -- (can't modify once memory is allocated)
-# #* Integer(int), String(str) (can be writen inside "str",'str','''str'''), Float(float), Boolean(True, Flase : note T and F are capital)(bool), None (None)
+# #* Integer(int), Float(float), String(str) (can be writen inside "str",'str','''str'''), Boolean(True, Flase : note T and F are capital)(bool), None (None), Tuple
 # #* 2. Mutable - list, dict, set
 # x = True;
 # a = None;
