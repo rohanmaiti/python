@@ -67,6 +67,9 @@ multiline comment
 # print(a%b);
 # print(a**b); #* this is a^2
 
+""" there is a operator called `is` """
+# is checks whether two variables refer to the exact same object. == checks whether their values are equal.
+
 """ logical operator (or, and, not) """
 # print(not False);
 # print(not (a>b));
