@@ -53,6 +53,11 @@ multiline comment
 
 """ Operator """
 """ Arithmetic Operator -- precidence same as java """
+# () Parentheses — highest precedence; override the default order
+# ** Exponentiation — right-to-left associativity (2 ** 3 **  2 = 512, not 64)
+# *, /, //, % Multiplication, division, floor division, modulo — left to right
+# +, - Addition and subtraction — left to right
+
 # a = 5
 # b = 2
 # print(a+b);
@@ -87,7 +92,8 @@ multiline comment
 
 # a = "1.2";
 # b = 5;
-# sum = a + b; #* error -- can only concatinate string unlike js where string + anything = string
+""" error -- can only concatinate string unlike js where string + anything = string """
+# sum = a + b;
 # print(sum);
 
 # a = 1;
