@@ -1,33 +1,37 @@
 
-#* Creating a class in python
+""" Creating a class in python """
 #* Note the class name is starting with capital letter
-class Myclass:
-    name='Rohan'
-    age=21
-#* Create Object
+# class Myclass:
+#     name='Rohan'
+#     age=21
+
+""" Create Object """
 # Now we can use the class named MyClass to create objects:
-obj = Myclass()
+# obj = Myclass()
 # print(obj.name)
 # print(obj.age)
 
 
 # ****************************************************
 
-#* Class attriubtes vs instance attributes
-class Car:
-    noOfWheel = 4 # this is class attrubute (same like static variables )
+""" Class attriubtes vs instance attributes """
+# class Car:
+#     noOfWheel = 4 # this is class attrubute (same like static variables )
 
-inova = Car()
-inova.noOfWheel = 10 # this is an instance attribute
-inova.color = 'red'
+# inova = Car()
+# inova.noOfWheel = 10 # this is an instance attribute
+# inova.color = 'red'
 # print(inova.color, inova.noOfWheel)
 
 class Car:
     wheels = 4  # Class variable (shared by all instances)
-    
     def __init__(self, name, color):
         self.name = name     # Instance variable
         self.color = color   # Instance variable
+    def add_wheel(self, num: int = 0):
+        Car.wheels += num;
+
+
 
 # *******************   SELF    *********************************
 # class Employee:
@@ -38,7 +42,7 @@ class Car:
 
 # emp1 = Employee()
 # emp1.getInfo()
-# *the above line is being called like this --> Employee.getInfo(emp1); 
+""" the above line is being called like this --> Employee.getInfo(emp1); """
 # that's why need to accept a argument at the function defination
 # every function in the function defination in a class need to write one argument "MUST"
 
@@ -53,23 +57,23 @@ class Car:
 
 # ****************************
 #*  Instance / Class / Static Methods
-class Demo:
-    def instance_method(self):
-        print("Called instance method", self)
+# class Demo:
+#     def instance_method(self):
+#         print("Called instance method", self)
 
-    @classmethod
-    def class_method(cls):
-        print("Called class method", cls)
+#     @classmethod
+#     def class_method(cls):
+#         print("Called class method", cls)
 
-    @staticmethod
-    def static_method():
-        print("Called static method")
+#     @staticmethod
+#     def static_method():
+#         print("Called static method")
 
-d = Demo()
-d.instance_method()
-Demo.class_method()
-Demo.static_method() 
-d.static_method()
+# d = Demo()
+# d.instance_method()
+# Demo.class_method()
+# Demo.static_method()
+# d.static_method()
 
 
 
@@ -89,16 +93,16 @@ Use Case	            Work with object data	    Factory methods,     modify class
 
 class Demo:
     count = 0  # Class variable
-    
+
     def __init__(self, name):
         self.name = name  # Instance variable
-    
+
     @staticmethod
     def modify_instance(instance, new_name):
         # ✅ Can modify instance variable if instance is passed
         instance.name = new_name
         print(f"Modified instance variable: {instance.name}")
-    
+
     @staticmethod
     def modify_class(cls, new_count):
         # ✅ Can modify class variable if class is passed
@@ -120,13 +124,13 @@ print(Demo.count)  # Output: 10
 
 
 # #* How on method call another method inside a class ?
-class Calculator: 
-    def __init__(self, value): 
+class Calculator:
+    def __init__(self, value):
         self.value = value
     def add(self, num):
         self.value += num
-        return self.value    
-    def multiply(self, num): 
+        return self.value
+    def multiply(self, num):
         self.value *= num
         return self.value
     def add_and_multiply(self, add_num, multi_num):

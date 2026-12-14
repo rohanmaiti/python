@@ -144,3 +144,10 @@ multiline comment
 """ to decide precidence  """
 # result = round(10/3 , 2)
 # print(result)
+
+""" to dicide max / min """
+# print(max(100, 200));
+# print(max([1,2,3,4,5]));
+
+# print(min(100, 300));
+# print(min([1,2,-3,4,5]));
