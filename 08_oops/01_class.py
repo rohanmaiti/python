@@ -16,24 +16,24 @@
 
 """ Class attriubtes vs instance attributes """
 # class Car:
-#     noOfWheel = 4 # this is class attrubute (same like static variables )
+#     noOfWheel = 4 # this is class attrubute (exactly like static variables )
 
 # inova = Car()
 # inova.noOfWheel = 10 # this is an instance attribute
 # inova.color = 'red'
 # print(inova.color, inova.noOfWheel)
 
-class Car:
-    wheels = 4  # Class variable (shared by all instances)
-    def __init__(self, name, color):
-        self.name = name     # Instance variable
-        self.color = color   # Instance variable
-    def add_wheel(self, num: int = 0):
-        Car.wheels += num;
+# class Car:
+#     wheels = 4  # Class variable (shared by all instances)
+#     def __init__(self, name, color):
+#         self.name = name     # Instance variable
+#         self.color = color   # Instance variable
+#     def add_wheel(self, num: int = 0):
+#         Car.wheels += num;
 
 
 
-# *******************   SELF    *********************************
+""" SELF """
 # class Employee:
 #     name='Rohan'
 #     salary=120000
@@ -42,12 +42,13 @@ class Car:
 
 # emp1 = Employee()
 # emp1.getInfo()
-""" the above line is being called like this --> Employee.getInfo(emp1); """
+
+# the above line is being called like this --> Employee.getInfo(emp1);
 # that's why need to accept a argument at the function defination
-# every function in the function defination in a class need to write one argument "MUST"
+# every function in the function defination in a class need to write one argument (self) "MUST"
 
 # ***************************
-#* Instance vs Class Variables
+""" Instance vs Class Variables """
 # class Counter:
 #     count = 0   # class variable
 #     def __init__(self):
@@ -56,7 +57,9 @@ class Car:
 
 
 # ****************************
-#*  Instance / Class / Static Methods
+#
+"""  Instance / Class / Static Methods """
+
 # class Demo:
 #     def instance_method(self):
 #         print("Called instance method", self)
@@ -91,53 +94,53 @@ Use Case	            Work with object data	    Factory methods,     modify class
 """
 
 
-class Demo:
-    count = 0  # Class variable
+# class Demo:
+#     count = 0  # Class variable
 
-    def __init__(self, name):
-        self.name = name  # Instance variable
+#     def __init__(self, name):
+#         self.name = name  # Instance variable
 
-    @staticmethod
-    def modify_instance(instance, new_name):
-        # ✅ Can modify instance variable if instance is passed
-        instance.name = new_name
-        print(f"Modified instance variable: {instance.name}")
+#     @staticmethod
+#     def modify_instance(instance, new_name):
+#         # ✅ Can modify instance variable if instance is passed
+#         instance.name = new_name
+#         print(f"Modified instance variable: {instance.name}")
 
-    @staticmethod
-    def modify_class(cls, new_count):
-        # ✅ Can modify class variable if class is passed
-        cls.count = new_count
-        print(f"Modified class variable: {cls.count}")
+#     @staticmethod
+#     def modify_class(cls, new_count):
+#         # ✅ Can modify class variable if class is passed
+#         cls.count = new_count
+#         print(f"Modified class variable: {cls.count}")
 
-# Create instance
-d = Demo("Rohan")
-print(d.name)  # Output: Rohan
+# # Create instance
+# d = Demo("Rohan")
+# print(d.name)  # Output: Rohan
 
-# Modify instance variable via static method
-Demo.modify_instance(d, "Rahul")
-print(d.name)  # Output: Rahul
+# # Modify instance variable via static method
+# Demo.modify_instance(d, "Rahul")
+# print(d.name)  # Output: Rahul
 
-# Modify class variable via static method
-print(Demo.count)  # Output: 0
-Demo.modify_class(Demo, 10)
-print(Demo.count)  # Output: 10
+# # Modify class variable via static method
+# print(Demo.count)  # Output: 0
+# Demo.modify_class(Demo, 10)
+# print(Demo.count)  # Output: 10
 
 
-# #* How on method call another method inside a class ?
-class Calculator:
-    def __init__(self, value):
-        self.value = value
-    def add(self, num):
-        self.value += num
-        return self.value
-    def multiply(self, num):
-        self.value *= num
-        return self.value
-    def add_and_multiply(self, add_num, multi_num):
-        self.add(add_num)
-        self.multiply(multi_num)
-        return self.value
+""" How on method call another method inside a class ? """
+# class Calculator:
+#     def __init__(self, value):
+#         self.value = value
+#     def add(self, num):
+#         self.value += num
+#         return self.value
+#     def multiply(self, num):
+#         self.value *= num
+#         return self.value
+#     def add_and_multiply(self, add_num, multi_num):
+#         self.add(add_num)
+#         self.multiply(multi_num)
+#         return self.value
 
-calc = Calculator(10)
-result = calc.add_and_multiply(10, 20)
-print(f"result is = {result}")
+# calc = Calculator(10)
+# result = calc.add_and_multiply(10, 20)
+# print(f"result is = {result}")
