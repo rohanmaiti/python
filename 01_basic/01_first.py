@@ -83,6 +83,15 @@ multiline comment
 # print((a == b) or (b > a));
 # print ( a != b)
 
+""" Bitwise operator """
+# a, b = 5, 3      # Binary: 0101, 0011
+# print(a & b)     # AND: 1 if both bits are 1       -> 1 (0001)
+# print(a | b)     # OR: 1 if either bit is 1        -> 7 (0111)
+# print(a ^ b)     # XOR: 1 if the bits differ       -> 6 (0110)
+# print(~a)        # NOT: flips all bits (~a = -a-1) -> -6
+# print(a << 1)    # Shift left by 1 bit             -> 10 (1010)
+# print(a >> 1)    # Shift right by 1 bit            -> 2 (0010)
+
 """ Type conversion """
 # *1. Type conversion (automatic)
 # *2. Type casting (manully)  --> SYNTAX: DataType(ele)
