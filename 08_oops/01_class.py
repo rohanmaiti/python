@@ -28,6 +28,7 @@
 #     def __init__(self, name, color):
 #         self.name = name     # Instance variable
 #         self.color = color   # Instance variable
+#
 #     def add_wheel(self, num: int = 0):
 #         Car.wheels += num;
 
@@ -46,15 +47,6 @@
 # the above line is being called like this --> Employee.getInfo(emp1);
 # that's why need to accept a argument at the function defination
 # every function in the function defination in a class need to write one argument (self) "MUST"
-
-# ***************************
-""" Instance vs Class Variables """
-# class Counter:
-#     count = 0   # class variable
-#     def __init__(self):
-#         Counter.count += 1  # modifies class variable
-#         self.id = Counter.count  # instance variable
-
 
 # ****************************
 #
