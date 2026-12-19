@@ -5,7 +5,7 @@
 
 #     def printCar(self):
 #         print(f'Car brand = {self.brand} and modle = {self.model}')
-    
+
 
 # class ElectricCar(Car):
 #     def __init__(self, brand, model, batttery_size):
@@ -15,7 +15,7 @@
 # my_car = ElectricCar('Toyota', 'Fortuner', '1000kw')
 # my_car.printCar()
 
-#* make the brand private and write a another getter method to access that 
+#* make the brand private and write a another getter method to access that
 
 class Car:
     def __init__(self, brand, model):
@@ -64,33 +64,33 @@ class User:
         self.__password = "secret"
     def __get_password(self):
         return self.__password
-    
+
     def show_password(self):
-        return self.__get_password() 
+        return self.__get_password()
 
 u = User()
 # print(u.__password)  ❌ AttributeError
 # Internally becomes: _User__password
 # Access (not recommended):
-# print(u._User__password)  # works
+# print(u._User__password)  # works (name mangling)
 
-# ** how make the model instance read only using decorator 
+# ** how make the model instance read only using decorator
 # class Car:
 #     def __init__(self, brand, model):
-#         self.__brand = brand # make this privare 
-#         self.__model = model # but has to make this read only 
+#         self.__brand = brand # make this privare
+#         self.__model = model # but has to make this read only
 #     @property
 #     def model(self):
 #         return self.__model
 
 # my_car = Car('Abc', 'Test')
-# print(my_car.brand) #* cant access like this as this is private 
-# my_car.model = 'another' #* cant chage as this is read only variabel 
+# print(my_car.brand) #* cant access like this as this is private
+# my_car.model = 'another' #* cant chage as this is read only variabel
 # print(my_car.model)
 
 
 # #******************************  ***************
-# * making setter and getter with 
+# * making setter and getter with
 class Person:
     def __init__(self, name):
         self.__name = name
@@ -111,5 +111,3 @@ print(p.name)     # ✅ Calls getter without writing  p.name()
 
 p.name = "Maiti"  # ✅ Calls setter without writing p.set_name()
 print(p.name)
-
-
