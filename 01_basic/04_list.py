@@ -1,5 +1,28 @@
 """ LIST  (mutable) -> means changeable, (heterogenous) -> means can store multiple dt at once """
 
+""" List methods — quick summary """
+# arr.append(x)         -> Add x at the end
+# arr.extend(items)     -> Add each item from an iterable at the end
+# arr.insert(i, x)      -> Insert x at index i
+# arr.remove(x)         -> Remove the first occurrence of x
+# arr.pop(i)            -> Remove and return item at index i (default: last)
+# arr.clear()           -> Remove all items
+# arr.index(x)          -> Return the first index of x
+# arr.count(x)          -> Return how many times x appears
+# arr.sort()            -> Sort in place (use reverse=True for descending order)
+# arr.reverse()         -> Reverse the current order in place
+# arr.copy()            -> Return a shallow copy (nested objects are shared)
+
+""" Common built-in functions for lists """
+# len(arr)              -> Number of items
+# min(arr), max(arr)    -> Smallest and largest items
+# sum(arr)              -> Sum of numeric items
+# sorted(arr)           -> Return a new sorted list without changing arr
+
+
+# ********************* START HERE *************************
+
+
 """ creating and accessing Lists """
 # arr = [1, 2, 3, 4]
 # print(arr[0])  # Access first element
@@ -35,11 +58,11 @@
 # print(arr)
 
 """ Delete element at index 0 but do not return poped item """
-# del arr[0]  
+# del arr[0]
 # arr.clear()  # Remove all elements
 
 """ can assign value using index unlike string """
-# marks[0] = "100"; 
+# marks[0] = "100";
 #                   #* string are immutable in python
 # print(marks);
 

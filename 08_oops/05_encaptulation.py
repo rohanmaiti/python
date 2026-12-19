@@ -1,113 +1,202 @@
-# class Car:
-#     def __init__(self, brand, model):
-#         self.brand = brand
-#         self.model = model
-
-#     def printCar(self):
-#         print(f'Car brand = {self.brand} and modle = {self.model}')
+""" What is encapsulation? """
+# Encapsulation groups data with the methods that operate on it.
+# Access modifiers: Keywords like private, protected, and public control which parts of a class external code can see or touch.
 
 
-# class ElectricCar(Car):
-#     def __init__(self, brand, model, batttery_size):
-#         super().__init__(brand, model) # calling parent class constructor
-#         self.batttery_size = batttery_size
-
-# my_car = ElectricCar('Toyota', 'Fortuner', '1000kw')
-# my_car.printCar()
-
-#* make the brand private and write a another getter method to access that
-
+""" Public attributes and methods """
 class Car:
     def __init__(self, brand, model):
-        self.__brand = brand
+        self.brand = brand
         self.model = model
-    def get_brand(self):
-        print(self.__brand)
-    def printCar(self):
-        print(f'Car brand is = {self.__brand} and model is {self.model}')
 
-my_car1 = Car('Totyta', 'Fortuner')
-# print(my_car1.__brand)
-my_car1.get_brand()
+    def print_car(self):
+        print(f"Brand: {self.brand}, model: {self.model}")
 
 
-
-# #* Public access:
-class User:
-    def __init__(self, name):
-        self.name = name   # public
-
-u = User("Rohan")
-print(u.name)   # allowed
-
-# #* Protected:
-# Indicated by single underscore
-# Meant for internal / subclass use
-class User:
-    def __init__(self):
-        self._role = "admin"
-
-class Admin(User):
-    def show_role(self):
-        print(self._role)
-
-a = Admin()
-a.show_role()
+car = Car("Toyota", "Fortuner")
+print(car.brand)
+car.print_car()
 
 
+"""
+Protected attributes and methods
+# A single underscore means internal use by convention, not enforced access.
+# in inheritance it get passed to the child class unlike private method/attr
+"""
+# class User:
+#     def __init__(self, name, role):
+#         self.name = name
+#         self._role = role
 
-# #* Private:
-# Double underscore
-# Python performs name mangling
-class User:
-    def __init__(self):
-        self.__password = "secret"
-    def __get_password(self):
-        return self.__password
+#     def _format_role(self):
+#         return self._role.upper()
 
-    def show_password(self):
-        return self.__get_password()
+# user1 = User("Rohan", "admin")
+# print(user1._role);
+# user1._format_role();
 
-u = User()
-# print(u.__password)  ❌ AttributeError
-# Internally becomes: _User__password
-# Access (not recommended):
-# print(u._User__password)  # works (name mangling)
+""" 
+Private attributes and methods -- enforced access
+# Double underscores trigger name mangling, not security or secrecy.
+"""
+# class Employee:
+#     def __init__(self, salary):
+#         self.__salary = salary
 
-# ** how make the model instance read only using decorator
-# class Car:
-#     def __init__(self, brand, model):
-#         self.__brand = brand # make this privare
-#         self.__model = model # but has to make this read only
-#     @property
-#     def model(self):
-#         return self.__model
+#     def __calculate_bonus(self):
+#         return self.__salary * 0.10
 
-# my_car = Car('Abc', 'Test')
-# print(my_car.brand) #* cant access like this as this is private
-# my_car.model = 'another' #* cant chage as this is read only variabel
-# print(my_car.model)
+#     def total_pay(self):
+#         return self.__salary + self.__calculate_bonus()
 
 
-# #******************************  ***************
-# * making setter and getter with
+# employee = Employee(50000)
+# print(employee.total_pay())  # 55000.0
+# print(employee.__salary)      # AttributeError
+# employee.__calculate_bonus()  # AttributeError
+
+
+"""
+Name mangling
+# Python rewrites __salary inside Employee to _Employee__salary.
+"""
+print(vars(employee))  # {'_Employee__salary': 50000} # vars only prints the instace attrs only
+# employee._Employee__salary works, but callers should use the public API.
+# print(employee._Employee__salary)
+
+
+""" Traditional getter and setter """
+class Student:
+    def __init__(self, age):
+        self.set_age(age)
+
+    def get_age(self):
+        return self.__age
+
+    def set_age(self, age):
+        if type(age) is not int:
+            raise TypeError("Age must be an integer")
+        if age < 0:
+            raise ValueError("Age cannot be negative")
+        self.__age = age
+
+
+student = Student(20)
+student.set_age(21)
+print(student.get_age())  # 21
+# student.set_age(-1)  # ValueError
+
+
+""" @property (getter) """
 class Person:
     def __init__(self, name):
-        self.__name = name
+        self.name = name  # Use the setter so initial values are validated too.
 
     @property
-    def name(self):  # getter
+    def name(self):
         return self.__name
 
+    # 8. @name.setter (setter with validation)
     @name.setter
-    def name(self, value):  # setter
-        if isinstance(value, str):
-            self.__name = value
-        else:
-            raise ValueError("Name must be a string")
+    def name(self, value):
+        if not isinstance(value, str):
+            raise TypeError("Name must be a string")
+        if not value.strip():
+            raise ValueError("Name cannot be empty")
+        self.__name = value.strip()
 
-p = Person("Rohan")
-print(p.name)     # ✅ Calls getter without writing  p.name()
+    # 9. @name.deleter (deleter)
+    @name.deleter
+    def name(self):
+        del self.__name
 
-p.name = "Maiti"  # ✅ Calls setter without writing p.set_name()
-print(p.name)
+
+person = Person("Rohan")
+print(person.name)  # Getter: no parentheses needed
+person.name = "  Maiti  "
+print(person.name)  # Maiti
+# Person(123)       # TypeError
+# person.name = ""  # ValueError
+del person.name
+# print(person.name)  # AttributeError until a new name is assigned
+
+
+"""
+Read-only properties
+# Without a setter, callers can read model but cannot assign to it.
+"""
+class Vehicle:
+    def __init__(self, model):
+        self.__model = model
+
+    @property
+    def model(self):
+        return self.__model
+
+
+vehicle = Vehicle("Fortuner")
+print(vehicle.model)
+# vehicle.model = "Innova"  # AttributeError
+
+
+# 11. Encapsulation with inheritance
+class Admin(User):
+    def show_role(self):
+        print(f"{self.name}: {self._format_role()}")
+
+
+class Manager(Employee):
+    def show_pay(self):
+        # self.__salary here would look for _Manager__salary, not _Employee__salary.
+        print(f"Total pay: {self.total_pay()}")
+
+
+admin = Admin("Rohan", "admin")
+admin.show_role()  # Rohan: ADMIN
+manager = Manager(60000)
+manager.show_pay()  # Total pay: 66000.0
+print(vars(manager))  # {'_Employee__salary': 60000}
+
+
+"""
+Real-world example: bank account
+# Use whole currency units. Only deposits and withdrawals can change the
+# balance through the public interface.
+"""
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        if type(balance) is not int:
+            raise TypeError("Balance must be an integer")
+        if balance < 0:
+            raise ValueError("Initial balance cannot be negative")
+        self.owner = owner
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    def _validate_amount(self, amount):
+        if type(amount) is not int:
+            raise TypeError("Amount must be an integer")
+        if amount <= 0:
+            raise ValueError("Amount must be positive")
+
+    def deposit(self, amount):
+        self._validate_amount(amount)
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        self._validate_amount(amount)
+        if amount > self.__balance:
+            raise ValueError("Insufficient balance")
+        self.__balance -= amount
+
+
+account = BankAccount("Rohan", 1000)
+account.deposit(500)
+account.withdraw(200)
+print(account.balance)  # 1300
+# account.balance = 100000  # AttributeError
+# account.withdraw(5000)    # ValueError
+# account.deposit(-500)     # ValueError

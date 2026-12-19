@@ -18,63 +18,65 @@
 #         print(emp.name, '--', emp.salary)
 
 
-# Write a class “Calculator” capable of finding square, cube and square root of a
-# number.
-import math
-class Calculator:
-    @staticmethod
-    def square(num):
-        return num * num
-    def cube(num):
-        return num*num*num
-    def squareroot(num):
-        return  math.sqrt(num)
-    @staticmethod
-    def hello():
-        print('Hello user')
+""" Write a class “Calculator” capable of finding square, cube and square root of a number. """
 
-print(Calculator.square(10))
-print(Calculator.cube(10))
-print(Calculator.squareroot(10))
-Calculator.hello()
+# import math
+# class Calculator:
+#     @staticmethod
+#     def square(num):
+#         return num * num
+#     def cube(num):
+#         return num*num*num
+#     def squareroot(num):
+#         return  math.sqrt(num)
+#     @staticmethod
+#     def hello():
+#         print('Hello user')
 
+# print(Calculator.square(10))
+# print(Calculator.cube(10))
+# print(Calculator.squareroot(10))
+# Calculator.hello()
+
+"""
 # Write a Class ‘Train’ which has methods to book a ticket, get status (no of seats)
 # and get fare information of train running under Indian Railways.
+"""
 
-class Train:
-    allStations = {
-        'stations': [
-            {
-                'name': 'Balichak',
-                id:'1'
-            },
-            {
-                'name': 'Samchak',
-                id:'2'
-            },
-            {
-                'name': 'Madpur',
-                id:'3'
-            },
-            {
-                'name': 'Kharagpur',
-                id:'4'
-            },
-            {
-                'name': 'Medinipur',
-                id:'5'
-            }
-        ]
-    }
-    @staticmethod
-    def calcualteFare(allStations, source, destination):
-            for station in allStations.stations:
-                if ( source == station.name ):
-                    s = station
-                if (destination == station.name):
-                    d = station
-        
-            if ( s == None or d == None) :
-             print('Enter valid stations name')
-            else:
-             print('Your fare is', d.id - s.id)
+# class Train:
+#     allStations = {
+#         'stations': [
+#             {
+#                 'name': 'Balichak',
+#                 id:'1'
+#             },
+#             {
+#                 'name': 'Samchak',
+#                 id:'2'
+#             },
+#             {
+#                 'name': 'Madpur',
+#                 id:'3'
+#             },
+#             {
+#                 'name': 'Kharagpur',
+#                 id:'4'
+#             },
+#             {
+#                 'name': 'Medinipur',
+#                 id:'5'
+#             }
+#         ]
+#     }
+#     @staticmethod
+#     def calcualteFare(allStations, source, destination):
+#             for station in allStations.stations:
+#                 if ( source == station.name ):
+#                     s = station
+#                 if (destination == station.name):
+#                     d = station
+
+#             if ( s == None or d == None) :
+#              print('Enter valid stations name')
+#             else:
+#              print('Your fare is', d.id - s.id)

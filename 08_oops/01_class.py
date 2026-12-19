@@ -1,40 +1,36 @@
-
-""" Creating a class in python """
-#* Note the class name is starting with capital letter
+""" Creating a Class and Obj in python """
+""" Note the class name is starting with capital letter """
 # class Myclass:
 #     name='Rohan'
 #     age=21
 
-""" Create Object """
-# Now we can use the class named MyClass to create objects:
 # obj = Myclass()
-# print(obj.name)
-# print(obj.age)
+# print(obj.name) # Rohan
+# print(obj.age)  # 21
 
-
-# ****************************************************
 
 """ Class attriubtes vs instance attributes """
+""" class attribute is exactly static variable in java """
 # class Car:
-#     noOfWheel = 4 # this is class attrubute (exactly like static variables )
+#     noOfWheel = 4 # class attr / static variable
+#     color: str # this is declaration of a instace attr | we can keep / remove it.
 
 # inova = Car()
-# inova.noOfWheel = 10 # this is an instance attribute
-# inova.color = 'red'
+# inova.color = 'red' # instance attr
 # print(inova.color, inova.noOfWheel)
 
-# class Car:
-#     wheels = 4  # Class variable (shared by all instances)
-#     def __init__(self, name, color):
-#         self.name = name     # Instance variable
-#         self.color = color   # Instance variable
-#
-#     def add_wheel(self, num: int = 0):
-#         Car.wheels += num;
+
+""" updating class attr through obj instance creates a another shadow instace without modifying the actual class attr """
+""" deleting the arrtibute will fallback to class attr """
+# dumper = Car()
+# dumper.noOfWheel = 6
+# print(dumper.noOfWheel); # 6
+# print(Car.noOfWheel);    # 4
+# del dumper.noOfWheel;
+# print(dumper.noOfWheel); # 4
 
 
-
-""" SELF """
+""" self """
 # class Employee:
 #     name='Rohan'
 #     salary=120000
@@ -49,9 +45,8 @@
 # every function in the function defination in a class need to write one argument (self) "MUST"
 
 # ****************************
-#
-"""  Instance / Class / Static Methods """
 
+"""  Instance / Class / Static Methods """
 # class Demo:
 #     def instance_method(self):
 #         print("Called instance method", self)
@@ -73,16 +68,16 @@
 
 
 """
-Feature	                     Instance Method	      Class Method	        Static Method
-Decorator	                    None	             @classmethod	    @staticmethod
-First Parameter	             self (instance)	     cls (class)	          None
-Call via Instance	         ✅ obj.method()	        ✅ obj.method()	    ✅ obj.method()
-Call via Class	             ❌ (needs instance)	    ✅ Class.method()	✅ Class.method()
-Access Instance Variables	 ✅ Yes	                ❌ No	            ❌ No
-Modify Instance State	     ✅ Yes	                ❌ No	            ❌ No (unless passed)
-Access Class Variables	     ✅ Yes	                ✅ Yes	            ❌ No (unless passed)
-Modify Class State         	 ✅ Yes	                ✅ Yes	            ❌ No
-Use Case	            Work with object data	    Factory methods,     modify class state	Utility functions
+Feature	                     Instance Method	           Class Method	                 Static Method
+Decorator	                    None	                   @classmethod	                 @staticmethod
+First Parameter	             self (instance)	            cls (class)	                    None
+Call via Instance	         ✅ obj.method()	             ✅ obj.method()	              ✅ obj.method()
+Call via Class	             ❌ (needs instance)	          ✅ Class.method()	           ✅ Class.method()
+Access Instance Variables	 ✅ Yes	                     ❌ No	                            ❌ No
+Modify Instance State	     ✅ Yes	                     ❌ No	                            ❌ No (unless passed)
+Access Class Variables	     ✅ Yes	                     ✅ Yes	                           ❌ No (unless passed)
+Modify Class State         	 ✅ Yes	                     ✅ Yes	                           ❌ No
+Use Case	            Work with object data	         Factory methods,        modify class state	Utility functions
 """
 
 
@@ -90,7 +85,7 @@ Use Case	            Work with object data	    Factory methods,     modify class
 #     count = 0  # Class variable
 
 #     def __init__(self, name):
-#         self.name = name  # Instance variable
+#         self.name = name  # instance variable
 
 #     @staticmethod
 #     def modify_instance(instance, new_name):
@@ -116,6 +111,31 @@ Use Case	            Work with object data	    Factory methods,     modify class
 # print(Demo.count)  # Output: 0
 # Demo.modify_class(Demo, 10)
 # print(Demo.count)  # Output: 10
+
+
+"""
+ Rules of accessing attributes inside a method
+ to access class / isntace attr have to use self or cls accordingly.
+ else it would be considered as local attr
+"""
+# class Employee:
+#     company = "RM Infotech";
+#     salary: float;
+#     working_days: int;
+
+#     def __init__(self, salary, working_days):
+#         self.salary = salary;
+#         self.working_days = working_days;
+
+#     def calculate_salary(self):
+#         salary = 0; # here this is local. using for calculation
+#         per_day_salary = self.salary / self.working_days;
+
+#         salary = per_day_salary + (per_day_salary * 20) / 100;
+#         self.salary = salary;
+
+
+
 
 
 """ How on method call another method inside a class ? """
