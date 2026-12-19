@@ -25,11 +25,13 @@
 # my_function(b=10, a=20)
 
 """ Arbitrary Arguments, *args """
+""" *arb collects extra positional arguments into a tuple """
 # def my_function(name, *marks):
 #     print('name of the student is', name)
 #     print('marks of the student is', marks)
 
 # my_function('Rohan', 10,20,30,40)
+# # my_function('Rohan', *(10,20,30,40))
 
 """ like js can have same function name, it will overwrite the function defination """
 

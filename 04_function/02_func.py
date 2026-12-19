@@ -17,3 +17,15 @@ val = goodDay()
 print(val)
 
 #* if function is not returning anything then it will return None | similar to js (undefined)
+
+
+""" Important rule """
+# - Positional arguments must come before keyword arguments.
+# - Keyword arguments can be passed in any order.
+# - *args collects extra positional arguments into a tuple.
+# - **kwargs collects extra keyword arguments into a dictionary.
+
+def func(a, name, b=20, *args, c=30, e, **kwargs):
+    print(a, name, b, args, c, e, kwargs)
+
+func(10, "Rohan", 20, 40, 50, c=60, d=70, e=10)
