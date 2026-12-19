@@ -119,6 +119,7 @@ Use Case	            Work with object data	    Factory methods,     modify class
 
 
 """ How on method call another method inside a class ? """
+""" while calling a method from a method no need pass the self again """
 # class Calculator:
 #     def __init__(self, value):
 #         self.value = value
